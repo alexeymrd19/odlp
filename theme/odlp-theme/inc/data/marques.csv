@@ -1,0 +1,27 @@
+# =====================================================================
+# LISTE DES MARQUES À IMPORTER : [À COMPLÉTER]
+# =====================================================================
+# Le site actuel (optiquedelaplace.com) n'était pas accessible depuis
+# l'environnement où le thème a été construit : la liste des 34 marques
+# n'a donc PAS pu être reprise automatiquement. Aucune marque n'est
+# inventée ici.
+#
+# À faire (10 minutes, avant d'activer le thème ou avant de cliquer sur
+# « Importer les marques » dans Outils › Optique de la Place) :
+#   1. Ouvrir chaque page marque du site actuel.
+#   2. Ajouter une ligne par marque ci-dessous, sans le « # » du début.
+#   3. Le slug est la fin de l'adresse actuelle, sans les barres obliques.
+#      Exemple : pour https://optiquedelaplace.com/marques/nom-de-marque/
+#      le slug est « nom-de-marque » et l'ancienne_url est l'adresse entière.
+#   4. Famille : createurs, incontournables ou enfants (plusieurs possibles,
+#      séparées par une virgule). a_la_une : oui ou non (3 marques conseillées).
+#   5. Marques « sans lien » sur le site actuel : laisser ancienne_url vide.
+#
+# Séparateur : point-virgule. Les lignes qui commencent par # sont ignorées.
+# Réimporter ne crée pas de doublon : une marque dont le slug existe déjà
+# est laissée telle quelle.
+#
+# Modèle (ligne d'exemple, ignorée) :
+# Nom de la marque;nom-de-la-marque;createurs;non;https://optiquedelaplace.com/marques/nom-de-la-marque/
+# =====================================================================
+nom;slug;famille;a_la_une;ancienne_url
