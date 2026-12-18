@@ -250,6 +250,21 @@ function odlp_image_or_placeholder( $id, $label, $format, $class, $size = 'large
 }
 
 /**
+ * Titre d'accroche : la partie après la première virgule passe en italique
+ * lavande (« Votre opticien, <em>sur la place.</em> »), comme sur Instagram.
+ *
+ * @param string $text Titre brut.
+ * @return string HTML échappé.
+ */
+function odlp_display_html( $text ) {
+	$parts = explode( ',', (string) $text, 2 );
+	if ( 2 !== count( $parts ) ) {
+		return esc_html( $text );
+	}
+	return esc_html( $parts[0] ) . ', <em>' . esc_html( trim( $parts[1] ) ) . '</em>';
+}
+
+/**
  * Icône SVG en ligne (traits fins, couleur héritée).
  *
  * @param string $name Nom de l'icône.
