@@ -19,7 +19,7 @@ while ( have_posts() ) :
 					<div class="prose prose--dark"><?php the_content(); ?></div>
 				<?php endif; ?>
 
-				<?php if ( ! odlp_requested_motif() ) : ?>
+				<?php if ( ! odlp_requested_motif() && ! odlp_booking_is_native() ) : ?>
 					<h2 class="eyebrow eyebrow--spaced">Le motif de votre visite</h2>
 					<ul class="motif-list">
 						<?php

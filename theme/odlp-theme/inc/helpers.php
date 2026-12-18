@@ -40,7 +40,7 @@ function odlp_defaults() {
 		'odlp_booking_shortcode' => '',
 		'odlp_booking_intro'     => 'Choisissez le motif, puis le créneau. Nous vous demandons seulement votre prénom, votre téléphone et votre e-mail.',
 		'odlp_booking_fallback'  => 'La réservation en ligne arrive bientôt. En attendant, appelez-nous : nous trouvons un créneau ensemble.',
-		'odlp_motifs'            => "Contrôle de la vue | 30 min | controle\nChoisir mes lunettes | 30 min | lunettes\nLentilles | 45 min | lentilles\nAjustage ou réparation | 15 min | ajustage",
+		'odlp_motifs'            => "Contrôle de la vue | 30 min | controle\nChoisir mes lunettes | 1 h 30 | lunettes\nLentilles | 30 min | lentilles\nAjustage ou réparation | 30 min | ajustage",
 		// Textes d'accueil.
 		'odlp_hero_title'     => 'Votre opticien, sur la place.',
 		'odlp_hero_text'      => 'Examen de vue, montures de créateurs et lentilles, avec le temps qu’il faut. Réservez votre créneau en ligne.',

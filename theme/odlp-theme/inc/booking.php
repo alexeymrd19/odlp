@@ -50,8 +50,23 @@ function odlp_requested_motif() {
 /**
  * Le shortcode configuré est-il utilisable (renseigné et plugin actif) ?
  */
-function odlp_booking_shortcode_ready() {
+function odlp_booking_code() {
 	$code = trim( (string) odlp_mod( 'odlp_booking_shortcode' ) );
+	if ( '' === $code && shortcode_exists( 'odlp_rdv' ) ) {
+		$code = '[odlp_rdv service="{motif}" marque="{marque_nom}"]';
+	}
+	return $code;
+}
+
+/**
+ * Le module maison (plugin odlp-rdv) gère lui-même le choix du service.
+ */
+function odlp_booking_is_native() {
+	return shortcode_exists( 'odlp_rdv' ) && false !== strpos( odlp_booking_code(), 'odlp_rdv' );
+}
+
+function odlp_booking_shortcode_ready() {
+	$code = odlp_booking_code();
 	if ( '' === $code || ! preg_match( '/^\[\s*([A-Za-z0-9_\-]+)/', $code, $m ) ) {
 		return false;
 	}
@@ -77,7 +92,7 @@ function odlp_booking_block( $args = array() ) {
 	}
 	echo '<div class="booking"' . $data . '>'; // phpcs:ignore WordPress.Security.EscapeOutput
 
-	if ( $marque || $motif ) {
+	if ( ( $marque || $motif ) && ! odlp_booking_is_native() ) {
 		echo '<div class="booking__choice" role="status">';
 		if ( $marque ) {
 			echo '<p><span class="eyebrow">Essayage</span> ' . esc_html( get_the_title( $marque ) ) . '</p>';
@@ -95,10 +110,10 @@ function odlp_booking_block( $args = array() ) {
 		if ( ! $compact ) {
 			echo '<p class="booking__intro">' . esc_html( odlp_mod( 'odlp_booking_intro' ) ) . '</p>';
 		}
-		$code = (string) odlp_mod( 'odlp_booking_shortcode' );
+		$code = odlp_booking_code();
 		$code = str_replace(
-			array( '{marque}', '{motif}' ),
-			array( $marque ? esc_attr( $marque->post_name ) : '', $motif ? esc_attr( $motif['slug'] ) : '' ),
+			array( '{marque_nom}', '{marque}', '{motif}' ),
+			array( $marque ? esc_attr( get_the_title( $marque ) ) : '', $marque ? esc_attr( $marque->post_name ) : '', $motif ? esc_attr( $motif['slug'] ) : '' ),
 			$code
 		);
 		echo '<div class="booking__plugin">' . do_shortcode( $code ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
