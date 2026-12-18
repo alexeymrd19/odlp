@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 	<div class="wrap hero__grid">
 		<div class="hero__text">
 			<p class="eyebrow">Optique de la Place · <?php echo esc_html( odlp_mod( 'odlp_shop_city' ) ); ?></p>
-			<h1 class="display"><?php echo esc_html( odlp_mod( 'odlp_hero_title' ) ); ?></h1>
+			<h1 class="display"><?php echo odlp_display_html( odlp_mod( 'odlp_hero_title' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></h1>
 			<p class="lead"><?php echo esc_html( odlp_mod( 'odlp_hero_text' ) ); ?></p>
 
 			<h2 class="eyebrow eyebrow--spaced">Réserver un créneau</h2>
