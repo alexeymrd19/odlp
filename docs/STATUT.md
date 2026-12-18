@@ -8,7 +8,7 @@
 - Branche `odlp/redirections` : session en cours (CSV de 190 URL, .htaccess, scripts de vérification, checklist SEO).
 
 ## À faire avec Jules (voir docs/optique-de-la-place-jules.md, « Fiche de la soirée »)
-1. Envoyer le mail à l'agence (code de transfert, zone DNS, IMAP). Relance avec date limite lundi 21 déc.
+1. Mail à l'agence : DÉJÀ ENVOYÉ le 18 déc. Attendre la réponse (code de transfert, zone DNS, IMAP) ; relance avec date limite lundi 21 déc.
 2. Réglages IMAP de son téléphone + mot de passe, pour copier les anciens mails.
 3. Rendez-vous de janvier : dans son agenda Google ?
 4. Décisions : variation A/B/C, style, police, motifs/durées/horaires, plugin de réservation, rappel, adresse de réception, tiers payant.
