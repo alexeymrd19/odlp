@@ -31,6 +31,28 @@
 .rdv-slot{border:1px solid var(--rdv-line);background:transparent;border-radius:6px}
 .rdv-slot:hover,.rdv-slot:focus-visible{background:var(--rdv-fg);color:var(--rdv-bg)!important}
 .rdv-empty,.rdv-loading{padding:2rem 0;color:var(--rdv-mute)}
+/* Mise en page : grille blanche à gauche, motif et opticien à droite. */
+.odlp-rdv{max-width:1120px}
+.rdv-split{display:grid;gap:1.5rem;align-items:start}
+.rdv-aside{order:-1}
+@media (min-width:900px){.rdv-split{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.rdv-aside{order:0}}
+.rdv-aside .rdv-title{font-size:1.25rem}
+.rdv-motifs{list-style:none;margin:0 0 1rem;padding:0;display:grid;gap:.5rem}
+.rdv-motif{width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;text-align:left;padding:.75rem 1rem;min-height:48px;background:transparent;border:1px solid var(--rdv-line);border-radius:8px;transition:background .15s,color .15s}
+.rdv-motif:hover{border-color:var(--rdv-fg)}
+.rdv-motif.is-on{background:var(--rdv-fg);color:var(--rdv-bg);border-color:var(--rdv-fg)}
+.rdv-motif__meta{font-size:.875rem;opacity:.75;white-space:nowrap}
+.rdv-calendar{background:#fff;color:#0a0a0a;border-radius:14px;padding:clamp(1rem,2.5vw,1.5rem);min-width:0}
+.rdv-calendar :focus-visible{outline-color:#1c1a63}
+.rdv-calendar .rdv-recap{margin:0 0 .25rem;display:block}
+.rdv-calendar .rdv-hint,.rdv-calendar .rdv-empty,.rdv-calendar .rdv-loading,.rdv-calendar .rdv-time{color:#4a4a46}
+.rdv-calendar .rdv-colhead{border-bottom:1px solid #cfcdc6;color:#0a0a0a}
+.rdv-calendar .rdv-navbtn{border-color:#0a0a0a;background:#fff}
+.rdv-calendar .rdv-slot{background:#fff;border:1px solid #0a0a0a;color:#0a0a0a;font-weight:600;min-height:46px}
+.rdv-calendar .rdv-slot:hover,.rdv-calendar .rdv-slot:focus-visible{background:var(--lavender,#aaa4f4);color:var(--lavender-ink,#1c1a63)!important;border-color:var(--lavender-ink,#1c1a63)}
+.rdv-calendar .rdv-pill{border-color:#0a0a0a;background:#fff}
+.rdv-calendar .rdv-pill.is-on{background:#0a0a0a;color:#fff}
+.rdv-calendar .rdv-error{background:#fff0f0;color:#7a1212;border-color:#7a1212}
 .rdv-form{max-width:520px}
 .rdv-field{margin:0 0 1rem}.rdv-field label{display:block;margin-bottom:.3rem;font-weight:600}
 .rdv-field input{width:100%;padding:.7rem;font:inherit;background:#fff;color:#000;border:1px solid #fff;border-radius:4px;min-height:44px}
