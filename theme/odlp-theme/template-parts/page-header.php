@@ -11,7 +11,7 @@ $eyebrow = $args['eyebrow'] ?? '';
 $title   = $args['title'] ?? get_the_title();
 $lead    = $args['lead'] ?? '';
 ?>
-<header class="page-header">
+<header class="page-header<?php echo ! empty( $args['class'] ) ? ' ' . esc_attr( $args['class'] ) : ''; ?>">
 	<div class="wrap">
 		<?php if ( $eyebrow ) : ?>
 			<p class="eyebrow"><?php echo esc_html( $eyebrow ); ?></p>
