@@ -13,7 +13,7 @@ while ( have_posts() ) :
 	get_template_part( 'template-parts/page-header', null, array( 'eyebrow' => 'Réserver' ) );
 	?>
 	<section class="section section--dark booking-section">
-		<div class="wrap booking-layout">
+		<div class="wrap booking-layout<?php echo odlp_booking_is_native() ? ' booking-layout--wide' : ''; ?>">
 			<div class="booking-layout__main">
 				<?php if ( '' !== trim( get_the_content() ) ) : ?>
 					<div class="prose prose--dark"><?php the_content(); ?></div>
