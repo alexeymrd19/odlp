@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
  * le fichier de redirections (dossier redirections/) fait le lien.
  */
 function odlp_marque_base() {
-	return apply_filters( 'odlp_marque_base', 'marques' );
+	return apply_filters( 'odlp_marque_base', 'lunettes' );
 }
 
 add_action(
@@ -84,6 +84,7 @@ add_action(
 		register_post_meta( 'marque', '_odlp_gallery', array( 'type' => 'string', 'single' => true, 'sanitize_callback' => 'odlp_sanitize_id_list', 'auth_callback' => fn() => current_user_can( 'edit_posts' ) ) );
 		register_post_meta( 'marque', '_odlp_featured', array( 'type' => 'boolean', 'single' => true, 'auth_callback' => fn() => current_user_can( 'edit_posts' ) ) );
 		register_post_meta( 'marque', '_odlp_website', array( 'type' => 'string', 'single' => true, 'sanitize_callback' => 'esc_url_raw', 'auth_callback' => fn() => current_user_can( 'edit_posts' ) ) );
+		register_post_meta( 'marque', '_odlp_instagram', array( 'type' => 'string', 'single' => true, 'sanitize_callback' => 'odlp_sanitize_instagram', 'auth_callback' => fn() => current_user_can( 'edit_posts' ) ) );
 		register_post_meta( 'marque', '_odlp_old_url', array( 'type' => 'string', 'single' => true, 'sanitize_callback' => 'esc_url_raw', 'auth_callback' => fn() => current_user_can( 'edit_posts' ) ) );
 	}
 );
@@ -111,6 +112,22 @@ function odlp_sanitize_id_list( $value ) {
 	return implode( ',', array_unique( $ids ) );
 }
 
+/**
+ * Accepte une adresse Instagram ou un simple identifiant (@marque).
+ *
+ * @param string $value Valeur saisie.
+ */
+function odlp_sanitize_instagram( $value ) {
+	$value = trim( (string) $value );
+	if ( '' === $value ) {
+		return '';
+	}
+	if ( ! preg_match( '#^https?://#i', $value ) ) {
+		$value = 'https://www.instagram.com/' . ltrim( preg_replace( '#^(www\.)?instagram\.com/#i', '', $value ), '@/' ) . '/';
+	}
+	return esc_url_raw( $value );
+}
+
 /* Meta boxes ------------------------------------------------------------ */
 
 add_action(
@@ -132,6 +149,7 @@ function odlp_marque_metabox( $post ) {
 	$featured = (bool) get_post_meta( $post->ID, '_odlp_featured', true );
 	$website  = (string) get_post_meta( $post->ID, '_odlp_website', true );
 	$old_url  = (string) get_post_meta( $post->ID, '_odlp_old_url', true );
+	$insta    = (string) get_post_meta( $post->ID, '_odlp_instagram', true );
 	?>
 	<div class="odlp-metabox">
 		<p class="description">Le nom de la marque est le titre ci-dessus. Le texte de présentation va dans l’éditeur, une phrase d’accroche dans « Extrait ». La photo principale (verticale 4:5) se choisit dans « Photo principale », à droite. La famille se coche dans « Familles ».</p>
@@ -155,8 +173,8 @@ function odlp_marque_metabox( $post ) {
 		</div>
 
 		<div class="odlp-field">
-			<strong>Photos « En images »</strong>
-			<p class="description">Trois photos horizontales (3:2) conseillées pour les marques à la une.</p>
+			<strong>Grille de photos de la marque</strong>
+			<p class="description">Elles forment la grille en haut de la page de la marque. Six photos horizontales (3:2) conseillées.</p>
 			<div class="odlp-media" data-multiple="1">
 				<input type="hidden" name="odlp_gallery" value="<?php echo esc_attr( $gallery ); ?>">
 				<div class="odlp-media__preview">
@@ -174,6 +192,11 @@ function odlp_marque_metabox( $post ) {
 		<p class="odlp-field">
 			<label for="odlp_website"><strong>Site officiel de la marque</strong> (facultatif)</label><br>
 			<input type="url" class="widefat" id="odlp_website" name="odlp_website" value="<?php echo esc_attr( $website ); ?>" placeholder="https://">
+		</p>
+
+		<p class="odlp-field">
+			<label for="odlp_instagram"><strong>Instagram de la marque</strong> (facultatif : @identifiant ou adresse du compte)</label><br>
+			<input type="text" class="widefat" id="odlp_instagram" name="odlp_instagram" value="<?php echo esc_attr( $insta ); ?>" placeholder="@nomdelamarque">
 		</p>
 
 		<p class="odlp-field">
@@ -199,6 +222,7 @@ add_action(
 		update_post_meta( $post_id, '_odlp_gallery', odlp_sanitize_id_list( sanitize_text_field( wp_unslash( $_POST['odlp_gallery'] ?? '' ) ) ) );
 		update_post_meta( $post_id, '_odlp_featured', ! empty( $_POST['odlp_featured'] ) ? 1 : 0 );
 		update_post_meta( $post_id, '_odlp_website', esc_url_raw( wp_unslash( $_POST['odlp_website'] ?? '' ) ) );
+		update_post_meta( $post_id, '_odlp_instagram', odlp_sanitize_instagram( sanitize_text_field( wp_unslash( $_POST['odlp_instagram'] ?? '' ) ) ) );
 		update_post_meta( $post_id, '_odlp_old_url', esc_url_raw( wp_unslash( $_POST['odlp_old_url'] ?? '' ) ) );
 	}
 );

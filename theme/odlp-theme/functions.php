@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ODLP_VERSION', '1.0.0' );
+define( 'ODLP_VERSION', '1.1.0' );
 define( 'ODLP_DIR', get_template_directory() );
 define( 'ODLP_URI', get_template_directory_uri() );
 

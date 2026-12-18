@@ -225,7 +225,7 @@ add_action(
  */
 function odlp_fallback_menu() {
 	$items = array(
-		'marques'     => 'Marques',
+		'lunettes'    => 'Marques',
 		'lentilles'   => 'Lentilles',
 		'magasin'     => 'Magasin',
 		'rendez-vous' => 'Rendez-vous',

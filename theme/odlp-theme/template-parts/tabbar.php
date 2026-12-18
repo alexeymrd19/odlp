@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 $tabs = array(
 	array( 'Accueil', home_url( '/' ), 'home', is_front_page() ),
-	array( 'Marques', odlp_page_url( 'marques' ), 'frames', is_page( 'marques' ) || is_singular( 'marque' ) || is_tax( 'famille' ) ),
+	array( 'Marques', odlp_page_url( 'marques' ), 'frames', is_page( 'lunettes' ) || is_singular( 'marque' ) || is_tax( 'famille' ) ),
 	array( 'Réserver', odlp_page_url( 'rendez-vous' ), 'calendar', is_page( 'rendez-vous' ) ),
 	array( 'Lentilles', odlp_page_url( 'lentilles' ), 'lens', is_page( 'lentilles' ) ),
 	array( 'Magasin', odlp_page_url( 'magasin' ), 'shop', is_page( 'magasin' ) ),

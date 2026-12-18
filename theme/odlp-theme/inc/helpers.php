@@ -157,6 +157,10 @@ function odlp_motifs() {
  * @param string $slug Slug de la page.
  */
 function odlp_page_url( $slug ) {
+	// La liste des marques garde l'adresse du site actuel : /lunettes/.
+	if ( 'marques' === $slug ) {
+		$slug = 'lunettes';
+	}
 	$page = get_page_by_path( $slug );
 	if ( $page && 'publish' === $page->post_status ) {
 		return get_permalink( $page );

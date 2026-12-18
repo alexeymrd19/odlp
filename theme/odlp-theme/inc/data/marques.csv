@@ -1,27 +1,45 @@
 # =====================================================================
-# LISTE DES MARQUES À IMPORTER : [À COMPLÉTER]
+# LISTE DES MARQUES : reprise du site actuel (optiquedelaplace.com, 18/12/2026)
 # =====================================================================
-# Le site actuel (optiquedelaplace.com) n'était pas accessible depuis
-# l'environnement où le thème a été construit : la liste des 34 marques
-# n'a donc PAS pu être reprise automatiquement. Aucune marque n'est
-# inventée ici.
-#
-# À faire (10 minutes, avant d'activer le thème ou avant de cliquer sur
-# « Importer les marques » dans Outils › Optique de la Place) :
-#   1. Ouvrir chaque page marque du site actuel.
-#   2. Ajouter une ligne par marque ci-dessous, sans le « # » du début.
-#   3. Le slug est la fin de l'adresse actuelle, sans les barres obliques.
-#      Exemple : pour https://optiquedelaplace.com/marques/nom-de-marque/
-#      le slug est « nom-de-marque » et l'ancienne_url est l'adresse entière.
-#   4. Famille : createurs, incontournables ou enfants (plusieurs possibles,
-#      séparées par une virgule). a_la_une : oui ou non (3 marques conseillées).
-#   5. Marques « sans lien » sur le site actuel : laisser ancienne_url vide.
-#
+# 34 marques, avec leur adresse actuelle : /lunettes/<slug>/ (inchangée).
+# Familles : reprises des pages /type/... du site actuel. Les 5 marques sans
+# famille (tete-lunettes, folc, julbo-junior, loumy-lunetier, ross-brown) sont
+# à classer par Jules. « à la une » : à choisir par Jules (3 marques conseillées).
 # Séparateur : point-virgule. Les lignes qui commencent par # sont ignorées.
-# Réimporter ne crée pas de doublon : une marque dont le slug existe déjà
-# est laissée telle quelle.
-#
-# Modèle (ligne d'exemple, ignorée) :
-# Nom de la marque;nom-de-la-marque;createurs;non;https://optiquedelaplace.com/marques/nom-de-la-marque/
+# Réimporter ne crée pas de doublon : un slug déjà présent est laissé tel quel.
 # =====================================================================
 nom;slug;famille;a_la_une;ancienne_url
+Bollé;bolle;incontournables;non;https://optiquedelaplace.com/lunettes/bolle/
+Caroline Abram;caroline-abram;incontournables;non;https://optiquedelaplace.com/lunettes/caroline-abram/
+Clément Lunetier;clement-lunetier;createurs;non;https://optiquedelaplace.com/lunettes/clement-lunetier/
+Emmanuelle Khanh;emmanuelle-khanh;createurs;non;https://optiquedelaplace.com/lunettes/emmanuelle-khanh/
+Etnia Barcelona Kids;etnia-barcelona-kids;enfants;non;https://optiquedelaplace.com/lunettes/etnia-barcelona-kids/
+Garrett Leight;garrett-leight;incontournables;non;https://optiquedelaplace.com/lunettes/garrett-leight/
+ic! Berlin;ic-berlin;createurs;non;https://optiquedelaplace.com/lunettes/ic-berlin/
+Izipizi;izipizi;incontournables;non;https://optiquedelaplace.com/lunettes/izipizi/
+Jacques Marie Mage;jacques-marie-mage;createurs;non;https://optiquedelaplace.com/lunettes/jacques-marie-mage/
+Julbo;julbo;incontournables;non;https://optiquedelaplace.com/lunettes/julbo/
+Ki ET LA;ki-et-la;enfants;non;https://optiquedelaplace.com/lunettes/ki-et-la/
+Komono;komono;incontournables;non;https://optiquedelaplace.com/lunettes/komono/
+L.A Eyeworks;l-a-eyeworks;createurs;non;https://optiquedelaplace.com/lunettes/l-a-eyeworks/
+L.G.R;l-g-r;incontournables;non;https://optiquedelaplace.com/lunettes/l-g-r/
+La Brique et la Violette;la-brique-et-la-violette;createurs;non;https://optiquedelaplace.com/lunettes/la-brique-et-la-violette/
+Lindberg;lindberg;incontournables;non;https://optiquedelaplace.com/lunettes/lindberg/
+Marlone;marlone;createurs;non;https://optiquedelaplace.com/lunettes/marlone/
+Minima enfant;minima-enfant;enfants;non;https://optiquedelaplace.com/lunettes/minima-enfant/
+Moscot;moscot;createurs;non;https://optiquedelaplace.com/lunettes/moscot/
+Nathalie Blanc Paris;nathalie-blanc-paris;createurs;non;https://optiquedelaplace.com/lunettes/nathalie-blanc-paris/
+Oliver Peoples;oliver-peoples;incontournables;non;https://optiquedelaplace.com/lunettes/oliver-peoples/
+Randolph;randolph;incontournables;non;https://optiquedelaplace.com/lunettes/randolph/
+Reiz;reiz;createurs;non;https://optiquedelaplace.com/lunettes/reiz/
+Serengeti;serengeti;incontournables;non;https://optiquedelaplace.com/lunettes/serengeti/
+Simple Eyewear Teens;simple-eyewear-teens;enfants;non;https://optiquedelaplace.com/lunettes/simple-eyewear-teens/
+Simple Eyewear;simple-eyewear;incontournables;non;https://optiquedelaplace.com/lunettes/simple-eyewear/
+Talla Eyewear;talla-eyewear;incontournables;non;https://optiquedelaplace.com/lunettes/talla-eyewear/
+Tête à Lunettes;tete-lunettes;;non;https://optiquedelaplace.com/lunettes/tete-lunettes/
+theo;theo;createurs;non;https://optiquedelaplace.com/lunettes/theo/
+Very French Gangsters;very-french-gangsters;enfants;non;https://optiquedelaplace.com/lunettes/very-french-gangsters/
+Folc;folc;;non;
+Julbo junior;julbo-junior;;non;
+Loumy Lunetier;loumy-lunetier;;non;
+Ross & Brown;ross-brown;;non;

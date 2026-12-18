@@ -26,9 +26,9 @@ function odlp_pages_definition() {
 	return array(
 		'accueil'          => array( 'Accueil', '' ),
 		'rendez-vous'      => array( 'Rendez-vous', '<p>Réservez votre visite en ligne : contrôle de la vue, choix de lunettes, lentilles ou simple ajustage.</p>' ),
-		'marques'          => array( 'Marques', '<p>Créateurs, incontournables et montures pour enfants : chaque marque se découvre en magasin, sur rendez-vous si vous le souhaitez.</p>' ),
+		'lunettes'         => array( 'Marques', '<p>Créateurs, incontournables et montures pour enfants : chaque marque se découvre en magasin, sur rendez-vous si vous le souhaitez.</p>' ),
 		'lentilles'        => array( 'Lentilles', '<p>Première adaptation, renouvellement ou lentilles spécifiques : nous prenons le temps de trouver celles qui vous conviennent.</p>' . $todo . '<p>Texte de Jules sur l’adaptation en lentilles (déroulé du rendez-vous, suivi, marques de lentilles proposées).</p>' ),
-		'magasin'          => array( 'Magasin', '<p>Un magasin indépendant sur la place de Quint-Fonsegrives.</p>' . $todo . '<p>Quelques lignes sur le magasin, l’équipe et l’atelier.</p>' ),
+		'magasin'          => array( 'Magasin', '<p>Un magasin indépendant sur la place de Quint-Fonsegrives.</p>' . $todo . '<p>Quelques lignes sur le magasin, son histoire et l’atelier.</p><h2>L’équipe</h2><p>[À COMPLÉTER : présentation de l’équipe, avec l’accord des personnes citées.]</p>' ),
 		'mentions-legales' => array(
 			'Mentions légales',
 			'<h2>Éditeur du site</h2><p>Optique de la Place, [À COMPLÉTER : forme juridique, capital], [À COMPLÉTER : adresse]. SIRET : [À COMPLÉTER]. RCS : [À COMPLÉTER]. TVA intracommunautaire : [À COMPLÉTER].</p><p>Directeur de la publication : [À COMPLÉTER].</p><h2>Opticien</h2><p>Numéro RPPS : [À COMPLÉTER]. Diplôme : [À COMPLÉTER].</p><h2>Hébergement</h2><p>o2switch, [À COMPLÉTER : adresse et téléphone de l’hébergeur].</p><h2>Médiation de la consommation</h2><p>[À COMPLÉTER : médiateur auquel le magasin adhère et ses coordonnées].</p><p><em>Texte définitif fourni par le dossier legal/ du dépôt.</em></p>',
@@ -118,7 +118,7 @@ function odlp_ensure_menu( $ids ) {
 		if ( is_wp_error( $menu_id ) ) {
 			return;
 		}
-		foreach ( array( 'marques', 'lentilles', 'magasin', 'rendez-vous' ) as $slug ) {
+		foreach ( array( 'lunettes', 'lentilles', 'magasin', 'rendez-vous' ) as $slug ) {
 			if ( empty( $ids[ $slug ] ) ) {
 				continue;
 			}
@@ -185,8 +185,33 @@ function odlp_on_activation() {
 	odlp_import_marques();
 
 	update_option( 'odlp_setup_done', ODLP_VERSION, false );
+	update_option( 'odlp_schema', 2, false );
 	update_option( 'odlp_show_welcome', 1, false );
 
 	flush_rewrite_rules();
 }
 add_action( 'after_switch_theme', 'odlp_on_activation' );
+
+/**
+ * Mise à jour d'un site déjà installé avec la version 1.0 : la liste des marques
+ * passe de /marques/ à /lunettes/ (adresse du site actuel) et les marques sont importées.
+ */
+function odlp_maybe_upgrade() {
+	if ( ! get_option( 'odlp_setup_done' ) || (int) get_option( 'odlp_schema', 1 ) >= 2 ) {
+		return;
+	}
+	$old = get_page_by_path( 'marques', OBJECT, 'page' );
+	if ( $old && ! get_page_by_path( 'lunettes', OBJECT, 'page' ) ) {
+		wp_update_post(
+			array(
+				'ID'        => $old->ID,
+				'post_name' => 'lunettes',
+			)
+		);
+	}
+	odlp_ensure_pages();
+	odlp_import_marques();
+	update_option( 'odlp_schema', 2, false );
+	flush_rewrite_rules();
+}
+add_action( 'init', 'odlp_maybe_upgrade', 99 );

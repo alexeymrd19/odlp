@@ -13,6 +13,7 @@ while ( have_posts() ) :
 	$logo     = absint( get_post_meta( get_the_ID(), '_odlp_logo_id', true ) );
 	$gallery  = array_filter( array_map( 'absint', explode( ',', (string) get_post_meta( get_the_ID(), '_odlp_gallery', true ) ) ) );
 	$website  = (string) get_post_meta( get_the_ID(), '_odlp_website', true );
+	$insta    = (string) get_post_meta( get_the_ID(), '_odlp_instagram', true );
 	$familles = get_the_terms( get_the_ID(), 'famille' );
 	?>
 	<article class="brand-page">
@@ -34,6 +35,9 @@ while ( have_posts() ) :
 					<?php endif; ?>
 					<p class="hero__actions">
 						<?php echo odlp_marque_booking_button( get_post(), 'btn btn--large' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+						<?php if ( $insta ) : ?>
+							<a class="btn btn--ghost btn--large" href="<?php echo esc_url( $insta ); ?>" rel="noopener" target="_blank">Voir <?php the_title(); ?> sur Instagram<span class="screen-reader-text"> (nouvel onglet)</span></a>
+						<?php endif; ?>
 					</p>
 				</div>
 				<div class="hero__media">
@@ -42,6 +46,18 @@ while ( have_posts() ) :
 			</div>
 		</section>
 
+		<?php if ( $gallery ) : ?>
+			<section class="section section--dark brand-grid" aria-label="Photos de <?php echo esc_attr( get_the_title() ); ?>">
+				<div class="wrap">
+					<ul class="gallery-grid">
+						<?php foreach ( $gallery as $id ) : ?>
+							<li><?php odlp_image_or_placeholder( $id, get_the_title(), 'horizontal', 'ratio-landscape', 'odlp-landscape', '(min-width: 960px) 33vw, 100vw' ); ?></li>
+						<?php endforeach; ?>
+					</ul>
+				</div>
+			</section>
+		<?php endif; ?>
+
 		<?php if ( '' !== trim( get_the_content() ) || $website ) : ?>
 			<section class="section section--light">
 				<div class="wrap prose">
@@ -49,19 +65,6 @@ while ( have_posts() ) :
 					<?php if ( $website ) : ?>
 						<p><a href="<?php echo esc_url( $website ); ?>" rel="noopener">Site officiel de <?php the_title(); ?></a></p>
 					<?php endif; ?>
-				</div>
-			</section>
-		<?php endif; ?>
-
-		<?php if ( $gallery ) : ?>
-			<section class="section section--dark" aria-labelledby="images-titre">
-				<div class="wrap">
-					<h2 id="images-titre" class="title">En images</h2>
-					<ul class="gallery-grid">
-						<?php foreach ( $gallery as $id ) : ?>
-							<li><?php odlp_image_or_placeholder( $id, get_the_title(), 'horizontal', 'ratio-landscape', 'odlp-landscape', '(min-width: 960px) 33vw, 100vw' ); ?></li>
-						<?php endforeach; ?>
-					</ul>
 				</div>
 			</section>
 		<?php endif; ?>
